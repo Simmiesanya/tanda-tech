@@ -1,0 +1,3 @@
+@media (min-width: 961px) {
+  .articleFilters { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) auto; }
+}

@@ -10,7 +10,7 @@ export const mainPages={
  industries:{title:'Industries',description:'Technology solutions shaped around the operational needs of different sectors.'},
  projects:{title:'Our projects',description:'Explore 15 academic case studies across data, security, cloud and digital transformation.'},
  partners:{title:'Technology & partners',description:'Explore technologies and fictional collaboration scenarios represented in the academic portfolio.'},
- insights:{title:'Insights',description:'Practical perspectives on data, cybersecurity, cloud infrastructure and technology strategy.'},
+ insights:{title:'Insights',description:'Practical technology guides on data engineering, cybersecurity, cloud, integration, AI, business strategy and industry solutions.'},
  faq:{title:'Frequently asked questions',description:'Answers to common questions about working with Tanda Tech Solutions.'},
  careers:{title:'Careers',description:'Explore our engineering culture and express interest in future opportunities.'},
  contact:{title:'Contact us',description:'Connect with our Lagos office for business, technical and partnership enquiries.'},

@@ -1,40 +1,7 @@
-import type { Metadata } from "next"
-import { Geist, Geist_Mono } from 'next/font/google'
-import "./globals.css"
-import { Toaster } from "@/components/ui/toaster"
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-})
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-})
-
-export const metadata: Metadata = {
-  title: "TandaTech Solutions | Modern IT Solutions",
-  description:
-    "Data Engineering, Cybersecurity, Cloud Architecture, and Systems Integration for modern businesses.",
-  icons: {
-    icon: '/tanda-tech-logo.png',
-    apple: '/tanda-tech-logo.png',
-  },
-    generator: 'v0.app'
-}
-
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
-  return (
-    <html lang="en" className="dark">
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen bg-background`}>
-        {children}
-        <Toaster />
-      </body>
-    </html>
-  )
-}
+import type {Metadata} from 'next'
+import {Header} from '@/components/header'
+import {Footer} from '@/components/footer'
+import {company,siteUrl} from '@/data/company'
+import './globals.css'
+export const metadata:Metadata={metadataBase:new URL(siteUrl),title:{default:'Tanda Tech Solutions | Technology Consulting & IT Solutions',template:'%s | Tanda Tech Solutions'},description:company.description,applicationName:company.name,icons:{icon:'/favicon.ico',apple:'/images/brand-icon.png'},openGraph:{type:'website',siteName:company.name,locale:'en_NG',images:[{url:'/images/infrastructure.webp',width:1024,height:1024,alt:'Illustrative technology infrastructure'}]},twitter:{card:'summary_large_image'},robots:{index:process.env.SITE_INDEXABLE==='true',follow:process.env.SITE_INDEXABLE==='true'}}
+export default function RootLayout({children}:Readonly<{children:React.ReactNode}>){return <html lang="en"><body id="top"><a className="skip-link" href="#main-content">Skip to content</a><Header/><main id="main-content">{children}</main><Footer/></body></html>}

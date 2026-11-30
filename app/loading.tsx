@@ -1,0 +1,1 @@
+export default function Loading(){return <section className="section"><div className="container" role="status"><span className="loading-line"/><span className="loading-line short"/><div className="loading-grid"><span/><span/><span/></div><span className="sr-only">Loading page</span></div></section>}

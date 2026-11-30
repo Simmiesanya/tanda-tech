@@ -1,0 +1,7 @@
+import assert from 'node:assert/strict'
+import {test} from 'node:test'
+import {validateEnquiry,destinations,createLimiter,mailText} from '../lib/contact-core.ts'
+const valid={kind:'general',name:'Test Visitor',email:'visitor@example.com',topic:'General enquiry',message:'A sufficiently detailed test message.',consent:true}
+test('accepts valid enquiry and routes all four kinds',()=>{const r=validateEnquiry(valid);assert.equal(r.ok,true);assert.deepEqual(destinations,{general:'info@tandatechsol.com',proposal:'sales@tandatechsol.com',consultation:'sales@tandatechsol.com',support:'support@tandatechsol.com'});if(r.ok)assert.match(mailText(r.data),/visitor@example.com/);assert.equal(validateEnquiry({...valid,kind:'proposal',company:'Demo company',service:'Data Engineering'}).ok,true);assert.equal(validateEnquiry({...valid,kind:'consultation',service:'Cloud'}).ok,true);assert.equal(validateEnquiry({...valid,kind:'support'}).ok,true)})
+test('rejects invalid email, missing consent, spam honeypot and oversize',()=>{for(const patch of [{email:'x'},{consent:false},{website:'bot'},{message:'x'.repeat(4001)},{name:'x\nBCC:test'},{kind:'invalid'},{message:'short'},{kind:'proposal'},{kind:'consultation'},{topic:''}])assert.equal(validateEnquiry({...valid,...patch}).ok,false)})
+test('rate limit rejects extra attempts and expires',()=>{const allow=createLimiter(2,1000,2);assert.equal(allow('a',1),true);assert.equal(allow('a',2),true);assert.equal(allow('a',3),false);assert.equal(allow('b',4),true);assert.equal(allow('c',5),false);assert.equal(allow('c',1005),true)})

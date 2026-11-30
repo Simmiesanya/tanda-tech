@@ -1,21 +1,20 @@
-import { SiteHeader } from "@/components/site-header"
-import { HeroSection } from "@/components/hero-section"
-import { ServicesSection } from "@/components/services-section"
-import { FeaturesSection } from "@/components/features-section"
-import { ContactSection } from "@/components/contact-section"
-import { SiteFooter } from "@/components/site-footer"
-
-export default function Home() {
-  return (
-    <div className="flex min-h-screen flex-col bg-black text-white selection:bg-blue-500/30">
-      <SiteHeader />
-      <main className="flex-1">
-        <HeroSection />
-        <ServicesSection />
-        <FeaturesSection />
-        <ContactSection />
-      </main>
-      <SiteFooter />
-    </div>
-  )
-}
+import type {Metadata} from 'next'
+import Link from 'next/link'
+import Image from 'next/image'
+import {ArrowRight,ArrowUpRight,ShieldCheck,Layers3,Target,CheckCircle2} from 'lucide-react'
+import {services,industries} from '@/data/services'
+import {projects} from '@/data/projects'
+import {articles,technology} from '@/data/articles'
+import {company} from '@/data/company'
+import {Eyebrow,SectionHead,ServiceCard,ProjectCard,ArticleCard,Process,CTA} from '@/components/shared'
+export const metadata:Metadata={alternates:{canonical:'/'},openGraph:{url:'/'}}
+export default function Home(){return <>
+<section className="hero"><div className="container hero-grid"><div className="hero-copy"><Eyebrow>Technology consulting & engineering</Eyebrow><h1>Technology that <em>moves business</em> forward<span className="hero-dot">.</span></h1><p>From complex data platforms to secure cloud infrastructure, we design technology around the way your business works — and where it needs to go.</p><div className="button-row"><Link className="button" href="/request-proposal">Discuss your project <ArrowRight size={20}/></Link><Link className="button button-outline-light" href="/services">Explore our services <ArrowUpRight size={17}/></Link></div></div><div className="hero-art"><Image src="/images/infrastructure.webp" alt="Illustrative modern data centre with illuminated server racks" fill sizes="(max-width: 800px) 100vw, 48vw" priority className="hero-img"/><div className="hero-image-overlay"/><div className="hero-art-top"><span><i/> ENGINEERED FOR IMPACT</span></div><div className="hero-art-caption"><div className="hero-art-icon"><Layers3 size={25}/></div><div><strong>Resilient by design.</strong><small>Secure systems. Connected operations. Intelligent data.</small></div></div></div></div><div className="container hero-index"><span>ENGINEERING</span><span>SECURITY</span><span>MODERNIZATION</span><span>BUSINESS IMPACT</span></div></section>
+<section className="trust-strip"><div className="container trust-grid"><div><ShieldCheck size={27}/><span><strong>Security-minded</strong><small>Protection built into the architecture</small></span></div><div><Layers3 size={27}/><span><strong>End-to-end thinking</strong><small>Strategy, implementation and support</small></span></div><div><Target size={27}/><span><strong>Business-led delivery</strong><small>Clear outcomes and practical solutions</small></span></div></div></section>
+<section className="section"><div className="container"><SectionHead eyebrow="Our expertise" title="Complex technology. Clear business value." description="Six connected disciplines, one practical approach to solving your technology challenges." href="/services" link="All services"/><div className="grid-3">{services.map((s,i)=><ServiceCard key={s.slug} service={s} index={i}/>)}</div></div></section>
+<section className="section section-tinted"><div className="container split"><div className="about-photo"><Image src="/images/engineering.webp" alt="Illustrative photograph of engineers collaborating on software" fill sizes="(max-width: 800px) 100vw, 48vw"/><div className="photo-label"><span>THE TANDA APPROACH</span><strong>Engineer with purpose.</strong></div></div><div className="split-copy"><Eyebrow>Who we are</Eyebrow><h2>Your technology partner for a changing world.</h2><p className="lead">We bring engineering discipline and business understanding together to help organizations modernize with confidence.</p><p>Based in Lekki, Lagos, Tanda Tech Solutions focuses on secure, scalable and maintainable digital systems. We believe meaningful technology starts with understanding the people and processes it serves.</p><ul className="check-list">{['Practical strategy before implementation','Security and resilience from the outset','Clear delivery milestones and ownership'].map(t=><li key={t}><CheckCircle2 size={19}/>{t}</li>)}</ul><Link className="button" href="/about">Get to know us <ArrowRight size={18}/></Link></div></div></section>
+<section className="section"><div className="container"><SectionHead eyebrow="Our projects" title="Engineering across industries." description="Explore our fictional academic case studies, with detailed project narratives, technical approaches and illustrative outcomes." href="/projects" link="View all 15 projects"/><div className="grid-3">{projects.slice(0,3).map((p,i)=><ProjectCard key={p.slug} project={p} index={i}/>)}</div></div></section>
+<section className="section industry-band"><div className="container"><SectionHead eyebrow="Industries" title="Technology that fits your sector." description="Different industries face different constraints. Explore how our service areas address sector-specific needs." href="/industries" link="Explore industries"/><div className="industry-grid">{industries.map((i,n)=><Link className="industry-link" key={i.slug} href={`/industries/${i.slug}`}><span>0{n+1}</span><strong>{i.title}</strong><ArrowUpRight size={19}/></Link>)}</div></div></section>
+<section className="section"><div className="container"><SectionHead eyebrow="How we work" title="A clear path from idea to impact." href="/approach" link="Our approach"/><Process/></div></section>
+<section className="section section-tinted"><div className="container"><SectionHead eyebrow="Technology ecosystem" title="Built around proven technologies." description="Explore the platforms represented in our academic project architectures. No vendor affiliation or endorsement is implied." href="/partners" link="Technology & partners"/><div className="technology-strip">{technology.slice(0,6).map(t=><a key={t.name} href={t.url} className="technology-item"><span>{t.initial}</span><strong>{t.name}</strong></a>)}</div></div></section>
+<section className="section"><div className="container"><SectionHead eyebrow="Insights" title="Ideas for better technology decisions." href="/insights" link="Read our insights"/><div className="grid-3">{articles.slice(0,3).map((a,i)=><ArticleCard key={a.slug} article={a} index={i}/>)}</div></div></section><CTA/><section className="contact-mini"><div className="container"><span>General enquiries <a href={`mailto:${company.email}`}>{company.email}</a></span><span>Speak to us <a href={company.phoneHref}>{company.phone}</a></span><span>Visit us <a href={company.directions}>Lekki Phase 1, Lagos <ArrowUpRight size={14}/></a></span></div></section></>}
